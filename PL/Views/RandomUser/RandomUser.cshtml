@@ -1,0 +1,62 @@
+﻿
+@{
+    ViewBag.Title = "RandomUser";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<div class="container">
+    <h1 class="text-light">BIENVENIDO A RANDOM USER</h1>
+    <hr />
+    <button class="btn btn-primary" onclick="AddUser()"><i class="bi bi-person-add" style="font-size:unset">Agregar Usuario</i></button>
+    <table class="table table-warning table-bordered border-5" id="Tabla">
+        <thead>
+            <tr>
+                <th>Nombre</th>
+                <th>Direccion</th>
+                <th>Email</th>
+                <th>Celular</th>
+                <th>Edad</th>
+                <th>Fecha 
+                     de 
+                    nacimiento</th>
+                <th>Foto</th>
+            </tr>
+        </thead>
+        <tbody id="tbody">
+        </tbody>
+    </table>
+</div>
+
+@Scripts.Render("~/bundles/jquery")
+
+<script>
+    function AddUser() {
+        $.ajax({
+            url: 'https://randomuser.me/api/',
+            dataType: 'json',
+            success: function (data) {
+                var user = data.results[0];
+                var fullName = user.name.first + ' ' + user.name.last;
+                var address = user.location.street.number + ' ' + user.location.street.name + ', ' + user.location.city + ', ' + user.location.state + ', ' + user.location.country + ', ' + user.location.postcode;
+                var email = user.email;
+                var phone = user.phone;
+                var age = user.dob.age;
+                var birthDate = new Date(user.dob.date).toLocaleDateString();
+                var photoUrl = user.picture.thumbnail;
+                var newRow = '<tr>' +
+                    '<td>' + fullName + '</td>' +
+                    '<td>' + address + '</td>' +
+                    '<td>' + email + '</td>' +
+                    '<td>' + phone + '</td>' +
+                    '<td>' + age + '</td>' +
+                    '<td>' + birthDate + '</td>' +
+                    '<td><img src="' + photoUrl + '" alt="Foto de ' + fullName + '"></td>' +
+                    '</tr>';
+                $('#tbody').append(newRow);
+            },
+            error: function (xhr, status, error) {
+                console.error('Error al obtener el usuario:', error);
+            }
+        });
+    }
+</script>
+
